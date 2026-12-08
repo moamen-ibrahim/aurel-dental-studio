@@ -1,0 +1,28 @@
+:root {
+  /* Brand palette */
+  --ivory: #F7F5EF;
+  --forest: #183C32;
+  --sage: #A8B8A0;
+  --champagne: #C5A572;
+  --white: #FFFFFF;
+  --charcoal: #343A36;
+
+  /* Derived neutrals (tints of the palette only) */
+  --ink: var(--charcoal);
+  --ink-soft: #566059;
+  --wash: color-mix(in srgb, var(--sage) 20%, var(--ivory));
+  --line: color-mix(in srgb, var(--forest) 20%, transparent);
+  --field-border: #7b887f;
+  --danger: #9b2c2c;
+
+  /* Type */
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --header-h: 4.5rem;
+  --section-y: clamp(4.5rem, 9vw, 8rem);
+  --radius: 3px;
+}
