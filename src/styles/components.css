@@ -1,0 +1,329 @@
+/* ---------- Buttons and links ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.6rem;
+  border: 1px solid var(--forest);
+  border-radius: var(--radius);
+  font: 600 0.975rem/1.2 var(--font-body);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn--primary {
+  background: var(--forest);
+  color: var(--ivory);
+}
+
+.btn--primary:hover {
+  background: #265849;
+  border-color: #265849;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--forest);
+}
+
+.btn--ghost:hover {
+  background: var(--forest);
+  color: var(--ivory);
+}
+
+.btn--compact {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.925rem;
+}
+
+.text-link {
+  display: inline-block;
+  padding: 0.35rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--forest);
+  background: none;
+  color: var(--forest);
+  font: 600 0.975rem/1.3 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.text-link:hover {
+  border-bottom-color: var(--champagne);
+  border-bottom-width: 2px;
+}
+
+/* ---------- Photography ---------- */
+.media {
+  position: relative;
+  overflow: hidden;
+  background: var(--wash);
+}
+
+.media--portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.media--landscape {
+  aspect-ratio: 4 / 3;
+}
+
+.media .photo,
+.hero__figure .photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo {
+  display: block;
+  background: var(--wash);
+}
+
+.photo--fallback {
+  background: var(--sage);
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--ivory);
+  border-bottom: 1px solid var(--line);
+}
+
+.header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-h);
+  gap: 1.5rem;
+}
+
+.wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1;
+  color: var(--forest);
+  text-decoration: none;
+}
+
+.wordmark__name {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.wordmark__sub {
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.wordmark--light {
+  color: var(--ivory);
+}
+
+.header__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--forest);
+  cursor: pointer;
+}
+
+.header__panel {
+  display: none;
+}
+
+.header__panel[data-open='true'] {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-height: calc(100svh - var(--header-h));
+  overflow-y: auto;
+  padding: 1rem var(--gutter) 1.75rem;
+  background: var(--ivory);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav a {
+  display: block;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--forest);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.header__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 960px) {
+  .header__toggle {
+    display: none;
+  }
+
+  .header__panel,
+  .header__panel[data-open='true'] {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(1rem, 2.4vw, 2.25rem);
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .nav {
+    flex-direction: row;
+    gap: clamp(0.9rem, 1.8vw, 1.75rem);
+  }
+
+  .nav a {
+    padding: 0.4rem 0;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    font-size: 0.925rem;
+    font-weight: 500;
+  }
+
+  .nav a:hover {
+    border-bottom-color: var(--champagne);
+  }
+
+  .header__actions {
+    flex-direction: row;
+    gap: 0.6rem;
+  }
+}
+
+/* ---------- Forms ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.field__optional {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+  font: 500 1rem/1.4 var(--font-body);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 1px;
+  border-color: var(--forest);
+}
+
+.field--error input,
+.field--error select,
+.field--error textarea {
+  border-color: var(--danger);
+  border-width: 2px;
+}
+
+.field__hint {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.field__error {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--danger);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Floating WhatsApp button ---------- */
+.wa-fab {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 2px solid var(--ivory);
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--ivory);
+  box-shadow: 0 6px 18px rgba(24, 60, 50, 0.28);
+  text-decoration: none;
+  transition: transform 0.2s, opacity 0.2s, background-color 0.2s;
+}
+
+.wa-fab:hover {
+  background: #265849;
+  transform: translateY(-2px);
+}
+
+.wa-fab:focus-visible {
+  outline: 3px solid var(--champagne);
+  outline-offset: 3px;
+}
+
+.wa-fab[data-tucked='true'] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px);
+}
